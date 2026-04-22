@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
+/* Warm editorial palette: paper, ink, one accent. Avoids generic “AI purple” defaults. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f2efe8;
+  --foreground: #1c1917;
+  --card: #faf8f4;
+  --card-foreground: #1c1917;
+  --muted: #e7e5e4;
+  --muted-foreground: #57534e;
+  --border: #d6d3d1;
+  --accent: #c2410c;
+  --accent-foreground: #fffbeb;
+  --ring: #ea580c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0c0a09;
+    --foreground: #e7e5e4;
+    --card: #1c1917;
+    --card-foreground: #e7e5e4;
+    --muted: #292524;
+    --muted-foreground: #a8a29e;
+    --border: #44403c;
+    --accent: #ea580c;
+    --accent-foreground: #0c0a09;
+    --ring: #fb923c;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
 }
 
 body {
-  background: var(--background);
+  font-family: var(--font-sans);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+/* Shared page atmosphere: subtle radial wash, not a flat gray gradient. */
+.app-shell {
+  background-color: var(--background);
+  color: var(--foreground);
+  background-image: radial-gradient(
+    ellipse 120% 80% at 50% -42%,
+    color-mix(in srgb, var(--accent) 16%, transparent),
+    transparent 58%
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  .app-shell {
+    background-image: radial-gradient(
+      ellipse 120% 80% at 50% -42%,
+      color-mix(in srgb, var(--accent) 22%, transparent),
+      transparent 58%
+    );
+  }
 }
